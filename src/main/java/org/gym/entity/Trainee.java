@@ -2,7 +2,7 @@ package org.gym.entity;
 
 import java.time.LocalDateTime;
 
-public class Trainee {
+public class Trainee extends User {
     private LocalDateTime dateOfBirth;
     private String address;
 

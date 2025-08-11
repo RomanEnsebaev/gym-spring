@@ -1,6 +1,6 @@
 package org.gym.entity;
 
-public class Trainer extends User{
+public class Trainer extends User {
     private String specialization;
 
     public String getSpecialization() {

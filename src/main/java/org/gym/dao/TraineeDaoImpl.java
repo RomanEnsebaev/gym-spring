@@ -59,4 +59,9 @@ public class TraineeDaoImpl implements TraineeDao {
     public void delete(Long id) {
         storage.remove(id);
     }
+
+    @Override
+    public void setInitialId(long id) {
+        this.idCounter = id;
+    }
 }

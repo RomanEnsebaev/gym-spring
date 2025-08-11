@@ -54,4 +54,9 @@ public class TrainerDaoImpl implements TrainerDao {
     public List<Trainer> listAll() {
         return new ArrayList<>(storage.values());
     }
+
+    @Override
+    public void setInitialId(long id) {
+        this.idCounter = id;
+    }
 }

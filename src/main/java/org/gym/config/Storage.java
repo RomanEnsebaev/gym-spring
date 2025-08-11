@@ -5,12 +5,14 @@ import org.gym.entity.Trainer;
 import org.gym.entity.Training;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.PropertySource;
 
 import java.util.Map;
 import java.util.HashMap;
 
 
 @Configuration
+@PropertySource("classpath:application.properties")
 public class Storage {
 
     @Bean(name = "trainerStorage")
