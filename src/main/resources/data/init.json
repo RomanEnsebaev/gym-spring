@@ -1,0 +1,83 @@
+{
+  "trainers": [
+    {
+      "id": 1,
+      "username": "john_doe",
+      "firstName": "John",
+      "lastName": "Doe",
+      "specialization": "Strength Training",
+      "password": ""
+    },
+    {
+      "id": 2,
+      "username": "jane_smith",
+      "firstName": "Jane",
+      "lastName": "Smith",
+      "specialization": "Yoga",
+      "password": ""
+    },
+    {
+      "id": 3,
+      "username": "alex_miller",
+      "firstName": "Alex",
+      "lastName": "Miller",
+      "specialization": "Cardio",
+      "password": ""
+    }
+  ],
+  "trainees": [
+    {
+      "id": 1,
+      "username": "mike_jones",
+      "firstName": "Mike",
+      "lastName": "Jones",
+      "dateOfBirth": "1995-03-12",
+      "password": ""
+    },
+    {
+      "id": 2,
+      "username": "sarah_white",
+      "firstName": "Sarah",
+      "lastName": "White",
+      "dateOfBirth": "2000-07-22",
+      "password": ""
+    },
+    {
+      "id": 3,
+      "username": "david_clark",
+      "firstName": "David",
+      "lastName": "Clark",
+      "dateOfBirth": "1998-11-05",
+      "password": ""
+    }
+  ],
+  "trainings": [
+    {
+      "id": 1,
+      "name": "Morning Cardio",
+      "type": "Cardio",
+      "date": "2025-08-11T07:30:00",
+      "durationMinutes": 45,
+      "trainerId": 3,
+      "traineeId": 1
+    },
+    {
+      "id": 2,
+      "name": "Yoga for Beginners",
+      "type": "Yoga",
+      "date": "2025-08-12T10:00:00",
+      "durationMinutes": 60,
+      "trainerId": 2,
+      "traineeId": 2
+    },
+    {
+      "id": 3,
+      "name": "Strength Basics",
+      "type": "Strength",
+      "date": "2025-08-13T09:00:00",
+      "durationMinutes": 50,
+      "trainerId": 1,
+      "traineeId": 3
+    }
+  ]
+}
