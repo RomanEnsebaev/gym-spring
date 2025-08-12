@@ -3,12 +3,14 @@ package org.gym.dao;
 import org.gym.entity.Trainee;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+@Repository
 public class TraineeDaoImpl implements TraineeDao {
 
     private Map<Long, Trainee> storage;

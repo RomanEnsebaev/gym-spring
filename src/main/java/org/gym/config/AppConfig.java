@@ -3,17 +3,13 @@ package org.gym.config;
 import org.gym.entity.Trainee;
 import org.gym.entity.Trainer;
 import org.gym.entity.Training;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.PropertySource;
-
-import java.util.Map;
-import java.util.HashMap;
-
+import org.springframework.context.annotation.*;
+import java.util.*;
 
 @Configuration
+@ComponentScan(basePackages = "org.gym")
 @PropertySource("classpath:application.properties")
-public class Storage {
+public class AppConfig {
 
     @Bean(name = "trainerStorage")
     public Map<Long, Trainer> trainerStorage() {
@@ -29,4 +25,5 @@ public class Storage {
     public Map<Long, Training> trainingStorage() {
         return new HashMap<>();
     }
+
 }

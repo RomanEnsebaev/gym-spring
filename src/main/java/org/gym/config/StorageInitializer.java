@@ -1,27 +1,21 @@
 package org.gym.config;
 
 import java.io.IOException;
-import java.util.Map;
+import java.util.Arrays;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.*;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import jakarta.annotation.PostConstruct;
-import org.apache.logging.log4j.message.ObjectMessage;
-import org.gym.dao.TraineeDao;
-import org.gym.dao.TrainerDao;
-import org.gym.dao.TrainingDao;
-import org.gym.entity.Trainee;
-import org.gym.entity.Trainer;
-import org.gym.entity.Training;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.beans.factory.annotation.Value;
+import org.gym.dao.*;
+import org.gym.entity.*;
+import org.springframework.beans.factory.annotation.*;
 import org.springframework.core.io.Resource;
+import org.springframework.stereotype.Component;
 
-
+@Component
 public class StorageInitializer {
     @Value("${data.file.path}")
-    private Resource dataFile; // Spring сам подставит ресурс по пути
+    private Resource dataFile;
 
     @Autowired
     private TrainerDao trainerDao;
@@ -32,13 +26,21 @@ public class StorageInitializer {
     @Autowired
     private TrainingDao trainingDao;
 
+    public StorageInitializer() {
+        System.out.println("StorageInitializer bean created");
+    }
+
     @PostConstruct
     public void init() throws IOException {
-        ObjectMapper mapper = new ObjectMapper();
 
+        System.out.println("=== INIT START ===");
+
+        ObjectMapper mapper = new ObjectMapper();
+        mapper.registerModule(new JavaTimeModule());
         JsonNode root = mapper.readTree(dataFile.getInputStream());
 
         Trainer[] trainers = mapper.treeToValue(root.get("trainers"), Trainer[].class);
+
         for (Trainer t : trainers) {
             trainerDao.create(t);
         }

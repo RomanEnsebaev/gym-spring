@@ -1,16 +1,16 @@
 package org.gym.entity;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 
 public class Trainee extends User {
-    private LocalDateTime dateOfBirth;
+    private LocalDate dateOfBirth;
     private String address;
 
-    public LocalDateTime getDateOfBirth() {
+    public LocalDate getDateOfBirth() {
         return dateOfBirth;
     }
 
-    public void setDateOfBirth(LocalDateTime dateOfBirth) {
+    public void setDateOfBirth(LocalDate dateOfBirth) {
         this.dateOfBirth = dateOfBirth;
     }
 
