@@ -3,14 +3,18 @@ package org.gym.services;
 import org.gym.dao.TrainerDao;
 import org.gym.entity.Trainer;
 import org.gym.utility.UserCredentialsGenerator;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Optional;
 
 @Service
 public class TrainerServiceImpl implements TrainerService {
+    private static final Logger log = LoggerFactory.getLogger(TrainerServiceImpl.class);
     private static final int PASSWORD_LENGTH = 10;
 
     private TrainerDao trainerDao;
@@ -39,24 +43,38 @@ public class TrainerServiceImpl implements TrainerService {
         trainer.setUsername(username);
         trainer.setPassword(hashedPassword);
 
+        log.info("Starting to create trainer...");
         trainerDao.create(trainer);
+        log.info("Trainer created successfully with ID: {}", trainer.getId());
 
         return trainer;
     }
 
     @Override
     public Trainer updateTrainer(Trainer trainer) {
-        return trainerDao.update(trainer);
+        if (!trainerDao.findById(trainer.getId()).isPresent()) {
+            log.error("Trainee with ID {} not found for update", trainer.getId());
+            throw new IllegalArgumentException("Trainee not found");
+        }
+        Trainer updatedTrainer = trainerDao.update(trainer);
+        log.info("Trainee with ID {} updated successfully", trainer.getId());
+        return updatedTrainer;
     }
 
     @Override
     public Optional<Trainer> findTrainerById(Long id) {
-        return trainerDao.findById(id);
+        return Optional.ofNullable(trainerDao.findById(id).orElseThrow(() -> {
+            log.warn("Trainer not found in service for ID: {}", id);
+            return new NoSuchElementException("Trainer not found");
+        }));
     }
 
     @Override
     public Optional<Trainer> findTrainerByUsername(String username) {
-        return trainerDao.findByUsername(username);
+        return Optional.ofNullable(trainerDao.findByUsername(username).orElseThrow(() -> {
+            log.warn("Trainer not found in service for username: {}", username);
+            return new NoSuchElementException("Trainer not found");
+        }));
     }
 
     @Override
