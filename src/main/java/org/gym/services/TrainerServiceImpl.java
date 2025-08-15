@@ -4,12 +4,14 @@ import org.gym.dao.TrainerDao;
 import org.gym.entity.Trainer;
 import org.gym.utility.UserCredentialsGenerator;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
 
+@Service
 public class TrainerServiceImpl implements TrainerService {
-    private final static int PASSWORD_LENGTH = 10;
+    private static final int PASSWORD_LENGTH = 10;
 
     private TrainerDao trainerDao;
     private UserCredentialsGenerator credentialsGenerator;
@@ -25,20 +27,21 @@ public class TrainerServiceImpl implements TrainerService {
     }
 
     @Override
-    public Trainer createTrainer(String firstName, String lastName) {
-       String username = credentialsGenerator.generateUniqueUsername(firstName, lastName);
-       String rawPassword = credentialsGenerator.generateRawPassword(PASSWORD_LENGTH);
-       String hashedPassword = credentialsGenerator.encodePassword(rawPassword);
+    public Trainer createTrainer(String firstName, String lastName, String specialization) {
+        String username = credentialsGenerator.generateUniqueUsername(firstName, lastName);
+        String rawPassword = credentialsGenerator.generateRawPassword(PASSWORD_LENGTH);
+        String hashedPassword = credentialsGenerator.encodePassword(rawPassword);
 
-       Trainer trainer = new Trainer();
-       trainer.setFirstName(firstName);
-       trainer.setLastName(lastName);
-       trainer.setUsername(username);
-       trainer.setPassword(hashedPassword);
+        Trainer trainer = new Trainer();
+        trainer.setFirstName(firstName);
+        trainer.setLastName(lastName);
+        trainer.setSpecialization(specialization);
+        trainer.setUsername(username);
+        trainer.setPassword(hashedPassword);
 
-       trainerDao.create(trainer);
+        trainerDao.create(trainer);
 
-       return trainer;
+        return trainer;
     }
 
     @Override

@@ -4,10 +4,11 @@ import org.gym.dao.TraineeDao;
 import org.gym.dao.TrainerDao;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.stereotype.Component;
 
 import java.security.SecureRandom;
 
-
+@Component
 public class UserCredentialsGenerator {
     private TrainerDao trainerDao;
     private TraineeDao traineeDao;

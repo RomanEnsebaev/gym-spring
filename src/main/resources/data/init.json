@@ -2,7 +2,7 @@
   "trainers": [
     {
       "id": 1,
-      "username": "john_doe",
+      "username": "john.doe",
       "firstName": "John",
       "lastName": "Doe",
       "specialization": "Strength Training",
@@ -10,7 +10,7 @@
     },
     {
       "id": 2,
-      "username": "jane_smith",
+      "username": "jane.smith",
       "firstName": "Jane",
       "lastName": "Smith",
       "specialization": "Yoga",
@@ -18,7 +18,7 @@
     },
     {
       "id": 3,
-      "username": "alex_miller",
+      "username": "alex.miller",
       "firstName": "Alex",
       "lastName": "Miller",
       "specialization": "Cardio",
@@ -28,7 +28,7 @@
   "trainees": [
     {
       "id": 1,
-      "username": "mike_jones",
+      "username": "mike.jones",
       "firstName": "Mike",
       "lastName": "Jones",
       "dateOfBirth": "1995-03-12",
@@ -36,7 +36,7 @@
     },
     {
       "id": 2,
-      "username": "sarah_white",
+      "username": "sarah.white",
       "firstName": "Sarah",
       "lastName": "White",
       "dateOfBirth": "2000-07-22",
@@ -44,7 +44,7 @@
     },
     {
       "id": 3,
-      "username": "david_clark",
+      "username": "david.clark",
       "firstName": "David",
       "lastName": "Clark",
       "dateOfBirth": "1998-11-05",

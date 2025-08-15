@@ -7,7 +7,7 @@ public class Training {
     private String name; // или trainingName
     private String type;
     private LocalDateTime date;
-    private Integer durationMinutes;
+    private int durationMinutes;
 
     private Long trainerId;
     private Long traineeId;
