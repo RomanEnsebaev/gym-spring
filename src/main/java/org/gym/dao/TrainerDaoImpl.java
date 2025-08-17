@@ -7,10 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Repository;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
 
 @Repository
 public class TrainerDaoImpl implements TrainerDao {
@@ -38,9 +35,12 @@ public class TrainerDaoImpl implements TrainerDao {
 
     @Override
     public Trainer update(Trainer t) {
+        if (!storage.containsKey(t.getId())) {
+            throw new NoSuchElementException("Trainer not found");
+        }
         storage.put(t.getId(), t);
         log.debug("Updated trainee with ID: {} stored in map", t.getId());
-        return null;
+        return t;
     }
 
     @Override
