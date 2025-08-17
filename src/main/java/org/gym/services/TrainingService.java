@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Optional;
 
 public interface TrainingService {
-    Training createTraining(String name, String type, LocalDateTime date, int durationMinutes);
+    Training createTraining(String name, String type, LocalDateTime date, int durationMinutes, Long trainerId, Long traineeId);
 
     Optional<Training> findById(Long id);
 

@@ -75,7 +75,7 @@ public class GymFacade {
 
     public Training createTraining(Training training) {
         log.info("Facade: creating training {}", training.getName());
-        return trainingService.createTraining(training.getName(),training.getType(),training.getDate(),training.getDurationMinutes());
+        return trainingService.createTraining(training.getName(),training.getType(),training.getDate(),training.getDurationMinutes(), training.getTrainerId(), training.getTraineeId());
     }
 
     public Training findTrainingById(Long id) {

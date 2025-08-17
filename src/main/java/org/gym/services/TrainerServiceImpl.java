@@ -54,7 +54,7 @@ public class TrainerServiceImpl implements TrainerService {
     public Trainer updateTrainer(Long id, String firstName, String lastName, String specialization) {
         if (!trainerDao.findById(id).isPresent()) {
             log.error("Trainee with ID {} not found for update", id);
-            throw new IllegalArgumentException("Trainee not found");
+            throw new NoSuchElementException("Trainee not found");
         }
 
         Trainer trainer = trainerDao.findById(id).get();
