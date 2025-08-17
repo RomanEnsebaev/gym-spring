@@ -8,7 +8,7 @@ import java.util.Optional;
 public interface TrainerService {
     Trainer createTrainer(String firstName, String lastName, String specialization);
 
-    Trainer updateTrainer(Trainer trainer);
+    Trainer updateTrainer(Long id, String firstName, String lastName, String specialization);
 
     Optional<Trainer> findTrainerById(Long id);
 

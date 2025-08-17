@@ -51,13 +51,18 @@ public class TrainerServiceImpl implements TrainerService {
     }
 
     @Override
-    public Trainer updateTrainer(Trainer trainer) {
-        if (!trainerDao.findById(trainer.getId()).isPresent()) {
-            log.error("Trainee with ID {} not found for update", trainer.getId());
+    public Trainer updateTrainer(Long id, String firstName, String lastName, String specialization) {
+        if (!trainerDao.findById(id).isPresent()) {
+            log.error("Trainee with ID {} not found for update", id);
             throw new IllegalArgumentException("Trainee not found");
         }
+
+        Trainer trainer = trainerDao.findById(id).get();
+        trainer.setFirstName(firstName);
+        trainer.setLastName(lastName);
+        trainer.setSpecialization(specialization);
         Trainer updatedTrainer = trainerDao.update(trainer);
-        log.info("Trainee with ID {} updated successfully", trainer.getId());
+        log.info("Trainee with ID {} updated successfully", id);
         return updatedTrainer;
     }
 

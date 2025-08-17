@@ -2,6 +2,7 @@ package org.gym.services;
 
 import org.gym.dao.TraineeDao;
 import org.gym.entity.Trainee;
+import org.gym.entity.Trainer;
 import org.gym.utility.UserCredentialsGenerator;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -54,11 +55,16 @@ public class TraineeServiceImpl implements TraineeService {
     }
 
     @Override
-    public Trainee updateTrainee(Trainee trainee) {
-        if (!traineeDao.findById(trainee.getId()).isPresent()) {
-            log.error("Trainee with ID {} not found for update", trainee.getId());
+    public Trainee updateTrainee(Long id, String firstName, String lastName, LocalDate dateOfBirth, String address) {
+        if (!traineeDao.findById(id).isPresent()) {
+            log.error("Trainee with ID {} not found for update", id);
             throw new IllegalArgumentException("Trainee not found");
         }
+        Trainee trainee = traineeDao.findById(id).get();
+        trainee.setFirstName(firstName);
+        trainee.setLastName(lastName);
+        trainee.setDateOfBirth(dateOfBirth);
+        trainee.setAddress(address);
         Trainee updatedTrainee = traineeDao.update(trainee);
         log.info("Trainee with ID {} updated successfully", trainee.getId());
         return updatedTrainee;
